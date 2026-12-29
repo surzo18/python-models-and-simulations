@@ -1,32 +1,35 @@
-# NAVY 
-### [FIELD OF STUDY at university]
+# Python models and simulations
 
-<div style="display:flex; flex-wrap:wrap; justify-content:center; margin-bottom:10px;">
-    <img src="./preview_perceptron.png"/>
-    <img src="./preview_l_systems.png"/>
-    <img src="./preview_hopfield.png"/>
-</div>
-<div style="display:flex; flex-wrap:wrap; justify-content:center;">
-    <img src="./preview_forest_fire.png"/>
-    <img src="./preview_find_a_cheese.png"/>
-    <img src="./preview_fern.png"/>
-</div>
+How does a simple rule turn into a recognizable pattern? This collection from my 2020 NAVY coursework explores learning, recursion and cellular automata through six visual experiments.
 
-## Getting Started
+| [Perceptron](perceptron.py) | [L-systems](l_systems.py) | [Hopfield network](hopfield.py) |
+|---|---|---|
+| ![Perceptron classification](preview_perceptron.png) | ![Recursive turtle drawing](preview_l_systems.png) | ![Pattern recall](preview_hopfield.png) |
+| Classify points around a line. | Rewrite a short string into drawing instructions. | Explore associative memory. |
 
-Link on subject: [LINK](http://navy.cs.vsb.cz/)
+| [Forest fire](forest_fire.py) | [Find the cheese](find_the_cheese.py) | [Fern](fern.py) |
+|---|---|---|
+| ![Forest grid](preview_forest_fire.png) | ![Mouse navigating a grid](preview_find_a_cheese.png) | ![Fern point cloud](preview_fern.png) |
+| Track trees, fire and empty cells. | Follow an agent through a small grid. | Plot a shape built from repeated transformations. |
 
-Link on Professor weppage: [Ivan Zelinka](https://ivanzelinka.eu/)
+## Start with one experiment
 
-In this project I've elaborated tasks from lessons. There are a lot of useful algorithms related to machine learning.
+From the repository root, run `python l_systems.py` in a desktop Python 3 installation with Tk. Try changing the iteration count in the final call from 5 to 3. Each rewrite replaces `F` with `F-F++F-F`, so the number of forward steps changes from 1,024 to 64.
 
-### Prerequisites
+For the numerical examples, use a virtual environment and run:
 
-1.Python interpreter
+```sh
+python -m pip install numpy matplotlib
+python perceptron.py
+```
 
-## Built With
+The example trains on randomly generated points and tests a new set against the line `y = 4x - 5`. For the mouse example, also install `pygame` and start the script from the repository root so it can resolve the images in `Utils/assets`.
 
-* [Python](https://www.python.org/)
+## Notes on the original code
+
+- [Plotting helpers](Utils/drawUtils.py) separate the visualization from the model.
+- In the forest simulation, vary `empty_to_tree_p` and keep the ignition probability fixed to see how quickly the forest recovers. The original random ignition can occasionally select an out-of-range index.
+- These are historical exercises with unpinned package versions. The plots illustrate individual runs.
 
 ## Authors
 
@@ -35,4 +38,3 @@ In this project I've elaborated tasks from lessons. There are a lot of useful al
 ## License
 
 Free for non-commercial use only.
-
